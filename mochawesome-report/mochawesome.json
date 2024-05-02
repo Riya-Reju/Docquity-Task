@@ -5,9 +5,9 @@
     "passes": 0,
     "pending": 0,
     "failures": 1,
-    "start": "2024-04-30T14:50:16.744Z",
-    "end": "2024-04-30T14:50:49.600Z",
-    "duration": 32856,
+    "start": "2024-05-02T11:06:45.220Z",
+    "end": "2024-05-02T11:07:27.101Z",
+    "duration": 41881,
     "testsRegistered": 1,
     "passPercent": 0,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "b4558edd-baa3-4020-835f-2e8709eb240d",
+      "uuid": "37dbc2f3-d081-49c4-ba71-8bbf14234933",
       "title": "",
       "fullFile": "cypress/e2e/tests/oazChatbot.cy.js",
       "file": "cypress/e2e/tests/oazChatbot.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "35307097-c302-40df-b181-a824aecc7501",
+          "uuid": "12b43595-7fa8-49e2-8731-e352514cd192",
           "title": "OAZ Chatbot",
           "fullFile": "",
           "file": "",
@@ -38,21 +38,21 @@
               "title": "Verify a new patient is able to Register",
               "fullTitle": "OAZ Chatbot Verify a new patient is able to Register",
               "timedOut": null,
-              "duration": 20735,
+              "duration": 35886,
               "state": "failed",
               "speed": null,
               "pass": false,
               "fail": true,
               "pending": false,
               "context": "{\n  \"title\": \"cypress-mochawesome-reporter-screenshots\",\n  \"value\": [\n    [\n      \"/oazChatbot.cy.js/OAZ Chatbot -- Verify a new patient is able to Register (failed).png\"\n    ]\n  ]\n}",
-              "code": "const oaz = new _oazChatbotPage.default();\nif (!data) {\n  throw new Error(\"Fixture data is not loaded\");\n}\nconst ramdomNumber = Math.floor(100000 + Math.random() * 900000000);\ncy.visit(Cypress.env(\"chatbotUrl\"));\noaz.getMobileNumberField().type(ramdomNumber);\noaz.getBtnLetsGetStarted();\noaz.getProgramNameField(data.programName);\noaz.dynamicDropDown();\noaz.clickOnSaveAndProceedBtn();\noaz.clickOnAcceptAndProceedBtn();\ncy.task(\"queryDatabase\").then(queryResponse => {\n  cy.log(queryResponse);\n  console.log(queryResponse);\n  const otp = queryResponse[0].otp;\n  cy.log(`OTP: ${otp}`);\n  oaz.getEnterOtpField().type(otp);\n});\noaz.clickOnVerifyOtpBtn();\noaz.clickOnUploadPrescriptionPaperBtn();\ncy.get('input[type=\"file\"]').selectFile(\"cypress/fixtures/image.png\", {\n  force: true\n});\ncy.wait(15000);\noaz.clickOnSubmitBtn();\noaz.enterFirstName(data.firstName);\noaz.enterMiddleName(data.middleName);\noaz.enterLastName(data.lastName);\noaz.enterCaregiverName(data.caregiverName);\noaz.clickOnSubmitBtn();",
+              "code": "if (!data) {\n  throw new Error(\"Fixture data is not loaded\");\n}\ncy.visit(Cypress.env(\"chatbotUrl\"));\n_pages.oaz.getMobileNumberField().type((0, _utils.generateRandomNumber)(9000000000));\n_pages.oaz.getBtnLetsGetStarted();\n_pages.oaz.getProgramNameField(data.programName);\n_pages.oaz.dynamicDropDown();\n_pages.oaz.clickOnSaveAndProceedBtn();\n_pages.oaz.clickOnAcceptAndProceedBtn();\n(0, _utils.dataBaseQueryForThiland)(data.thilandCurrentUserOtp, 0, \"otp\").then(fetchedOtp => {\n  if (fetchedOtp) {\n    cy.log(`OTP:${fetchedOtp}`);\n    _pages.oaz.getEnterOtpField(fetchedOtp);\n  } else {\n    cy.log(\"Error fetching OTP!\");\n  }\n});\n_pages.oaz.clickOnVerifyOtpBtn();\n_pages.oaz.clickOnUploadPrescriptionPaperBtn();\ncy.singleFileUpload();\ncy.wait(15000);\n_pages.oaz.clickOnSubmitBtn();\n_pages.oaz.enterFirstName(data.firstName);\n_pages.oaz.enterMiddleName(data.middleName);\n_pages.oaz.enterLastName(data.lastName);\n_pages.oaz.enterCaregiverName(data.caregiverName);\n_pages.oaz.clickOnSubmitBtn();",
               "err": {
-                "message": "AssertionError: Timed out retrying after 8000ms: Expected to find element: `#phoneNumber`, but never found it.",
-                "estack": "AssertionError: Timed out retrying after 8000ms: Expected to find element: `#phoneNumber`, but never found it.\n    at oazchatbotPage.getMobileNumberField (webpack://pap_automation/./cypress/e2e/pages/oazChatbotPage.js:19:14)\n    at Context.eval (webpack://pap_automation/./cypress/e2e/tests/oazChatbot.cy.js:18:8)",
+                "message": "AssertionError: Timed out retrying after 8000ms: Expected to find content: ' Upload Prescription Paper ' but never did.",
+                "estack": "AssertionError: Timed out retrying after 8000ms: Expected to find content: ' Upload Prescription Paper ' but never did.\n    at oazchatbotPage.clickOnUploadPrescriptionPaperBtn (webpack://pap_automation/./cypress/e2e/pages/oazChatbotPage.js:53:14)\n    at Context.eval (webpack://pap_automation/./cypress/e2e/tests/oazChatbot.cy.js:33:8)",
                 "diff": null
               },
-              "uuid": "7283c02b-407c-444c-bd21-d4aef46f1ad4",
-              "parentUUID": "35307097-c302-40df-b181-a824aecc7501",
+              "uuid": "207462d8-b8ac-438d-bb85-5c05c41ff57f",
+              "parentUUID": "12b43595-7fa8-49e2-8731-e352514cd192",
               "isHook": false,
               "skipped": false
             }
@@ -60,11 +60,11 @@
           "suites": [],
           "passes": [],
           "failures": [
-            "7283c02b-407c-444c-bd21-d4aef46f1ad4"
+            "207462d8-b8ac-438d-bb85-5c05c41ff57f"
           ],
           "pending": [],
           "skipped": [],
-          "duration": 20735,
+          "duration": 35886,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
@@ -102,7 +102,8 @@
         "reportPageTitle": "custom-title",
         "embeddedScreenshots": true,
         "inlineAssets": true,
-        "saveAllAttempts": false
+        "saveAllAttempts": false,
+        "videoOnFailOnly": true
       },
       "version": "6.2.0"
     }

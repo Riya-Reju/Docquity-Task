@@ -10,16 +10,20 @@ module.exports = defineConfig({
     embeddedScreenshots: true,
     inlineAssets: true,
     saveAllAttempts: false,
+    videoOnFailOnly: true,
+    "video": true,
   },
   env:{
-    chatbotUrl: "https://dev/docquitycare.com/patient/PHM177?pap=27&country=TH"
+    chatbotUrl: "https://dev.docquitycare.com/patient/PHM177?pap=27&country=TH"
   },
   e2e: {
     setupNodeEvents(on, config) {
       require('cypress-mochawesome-reporter/plugin')(on);
       on("task", {
-        queryDatabase() {
-          const query = "SELECT * FROM otp ORDER BY created_at DESC limit 1"; 
+        dataBaseThiland(query) {
+          if(typeof query !== "string"){
+            query = String(query);
+          }
           return db.any(query);
         },
       });

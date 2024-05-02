@@ -11,6 +11,22 @@
 //
 // -- This is a parent command --
 // Cypress.Commands.add('login', (email, password) => { ... })
+Cypress.Commands.add('singleFileUpload', () => {
+    cy.get('input[type="file"]').selectFile("cypress/fixtures/image.png", {
+        force: true,
+      });
+});
+
+Cypress.Commands.add('dynamicDropDown',(element, searchText)=>{
+  return cy.get(element).each(($el, index, $list) => {
+    if ($el.text() === searchText) {
+      cy.wrap($el).click();
+    } else {
+      cy.log("searchText not found");
+    }
+  });
+})
+
 //
 //
 // -- This is a child command --

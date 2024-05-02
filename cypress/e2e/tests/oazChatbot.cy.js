@@ -1,5 +1,5 @@
-import oazChatbotPage from "../pages/oazChatbotPage";
-import {generateRandomNumber} from '../../utils/index';
+import { generateRandomNumber, dataBaseQueryForThiland } from "../../utils";
+import {oazchatbotPage as oaz} from "../../pages/pages";
 
 describe("OAZ Chatbot", () => {
   let data;
@@ -10,36 +10,34 @@ describe("OAZ Chatbot", () => {
   });
 
   it("Verify a new patient is able to Register", function () {
-    const oaz = new oazChatbotPage();
     if (!data) {
       throw new Error("Fixture data is not loaded");
     }
-    const ramdomNumber = Math.floor(100000 + Math.random() * 900000000);
     cy.visit(Cypress.env("chatbotUrl"));
-    oaz.getMobileNumberField().type(generateRandomNumber(9000000000));
-    oaz.getBtnLetsGetStarted();
-    oaz.getProgramNameField(data.programName);
-    oaz.dynamicDropDown();
+    oaz.typeMobileNumber(generateRandomNumber(9000000000))
+    oaz.clickOnLetsGetStartedBtn();
+    oaz.typeProgramName(data.programName);
+    cy.dynamicDropDown(".p-autocomplete-item","OAZisCare");
     oaz.clickOnSaveAndProceedBtn();
     oaz.clickOnAcceptAndProceedBtn();
-    cy.task("queryDatabase").then((queryResponse) => {
-      cy.log(queryResponse);
-      console.log(queryResponse);
-      const otp = queryResponse[0].otp;
-      cy.log(`OTP: ${otp}`);
-      oaz.getEnterOtpField().type(otp);
+    dataBaseQueryForThiland(data.thilandCurrentUserOtp, 0 ,"otp")
+      .then((fetchedOtp) => { 
+        if (fetchedOtp) {
+          cy.log(`OTP:${fetchedOtp}`);
+          oaz.typeOtp(fetchedOtp)
+        } else {
+          cy.log("Error fetching OTP!");
+        }
     });
     oaz.clickOnVerifyOtpBtn();
     oaz.clickOnUploadPrescriptionPaperBtn();
-    cy.get('input[type="file"]').selectFile("cypress/fixtures/image.png", {
-      force: true,
-    });
+    cy.singleFileUpload();
     cy.wait(15000);
     oaz.clickOnSubmitBtn();
-    oaz.enterFirstName(data.firstName);
-    oaz.enterMiddleName(data.middleName);
-    oaz.enterLastName(data.lastName);
-    oaz.enterCaregiverName(data.caregiverName);
+    oaz.typeFirstName(data.firstName);
+    oaz.typeMiddleName(data.middleName);
+    oaz.typeLastName(data.lastName);
+    oaz.typeCaregiverName(data.caregiverName);
     oaz.clickOnSubmitBtn();
   });
 });
