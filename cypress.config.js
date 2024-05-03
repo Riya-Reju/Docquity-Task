@@ -14,7 +14,11 @@ module.exports = defineConfig({
     "video": true,
   },
   env:{
-    chatbotUrl: "https://dev.docquitycare.com/patient/PHM177?pap=27&country=TH"
+    papUrl: "https://dev.docquityclinic.com/admin/login",
+    newPapUrl: "https://dev.docquityclinic.com/admin",
+    chatbotUrl: "https://dev.docquitycare.com/patient/PHM177?pap=27&country=TH",
+    userEmail: "admin@docquity.com",
+    userPassword: "test@123"
   },
   e2e: {
     setupNodeEvents(on, config) {
