@@ -1,4 +1,4 @@
-import oazchatbotPage from "../pages/oazChatbotPage";
+import oazchatbotPage from "../pages/oaz/oazChatbotPage";
 
 export {
     oazchatbotPage

@@ -9,8 +9,9 @@
 // ***********************************************
 //
 //
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
+
+import 'cypress-fill-command'
+
 Cypress.Commands.add('singleFileUpload', () => {
     cy.get('input[type="file"]').selectFile("cypress/fixtures/image.png", {
         force: true,

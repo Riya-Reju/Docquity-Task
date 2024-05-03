@@ -28,7 +28,7 @@ module.exports = defineConfig({
         },
       });
     },
-    specPattern: "cypress/e2e/tests/*cy.js",
+    specPattern: "cypress/e2e/tests/*/*cy.js",
     defaultCommandTimeout: 8000,
   },
 });
