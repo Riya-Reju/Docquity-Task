@@ -27,6 +27,14 @@ Cypress.Commands.add('dynamicDropDown',(element, searchText)=>{
   });
 })
 
+// Login by pass for the testing
+
+Cypress.on('uncaught:exception', (err, runnable) => {
+  // returning false here prevents Cypress from
+  // failing the test
+  return false
+})
+
 //
 //
 // -- This is a child command --

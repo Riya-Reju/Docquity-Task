@@ -18,7 +18,8 @@ module.exports = defineConfig({
     newPapUrl: "https://dev.docquityclinic.com/admin",
     chatbotUrl: "https://dev.docquitycare.com/patient/PHM177?pap=27&country=TH",
     userEmail: "admin@docquity.com",
-    userPassword: "test@123"
+    userPassword: "test@123",
+    dummyUrl: "https://rahulshettyacademy.com/AutomationPractice/"
   },
   e2e: {
     setupNodeEvents(on, config) {
@@ -34,5 +35,7 @@ module.exports = defineConfig({
     },
     specPattern: "cypress/e2e/tests/*cy.js",
     defaultCommandTimeout: 8000,
+    viewportHeight: 720,
+    viewportWidth: 1280,
   },
 });
