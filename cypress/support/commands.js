@@ -12,8 +12,8 @@
 
 import 'cypress-fill-command'
 
-Cypress.Commands.add('singleFileUpload', () => {
-    cy.get('input[type="file"]').selectFile("cypress/fixtures/image.png", {
+Cypress.Commands.add('singleFileUpload', (element) => {
+    cy.get(element).selectFile("cypress/fixtures/image.png", {
         force: true,
       });
 });

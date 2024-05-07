@@ -16,6 +16,7 @@ module.exports = defineConfig({
   env:{
     papUrl: "https://dev.docquityclinic.com/admin/login",
     newPapUrl: "https://dev.docquityclinic.com/admin",
+    addPharmaUrl: "https://dev.docquityclinic.com/admin/pharma/view",
     chatbotUrl: "https://dev.docquitycare.com/patient/PHM177?pap=27&country=TH",
     userEmail: "admin@docquity.com",
     userPassword: "test@123",

@@ -4,6 +4,16 @@ const generateRandomNumber = (number) => {
   return Math.floor(100000 + Math.random() * number);
 };
 
+const generateRandomString = () => {
+  const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+  const length = 10; // You can adjust the length as needed
+  let randomString = '';
+  for (let i = 0; i < length; i++) {
+    randomString += alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+  }
+  return randomString;
+}
+
 const dataBaseQueryForThiland = (query, index, fieldName) => {
   return new Cypress.Promise((resolve, reject) => {
     cy.task("dataBaseThiland", query).then((fetchedOtp) => {
@@ -17,4 +27,4 @@ const dataBaseQueryForThiland = (query, index, fieldName) => {
   });
 };
 
-export { generateRandomNumber, dataBaseQueryForThiland };
+export { generateRandomNumber, dataBaseQueryForThiland, generateRandomString };
