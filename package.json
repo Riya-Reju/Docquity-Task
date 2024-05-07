@@ -19,6 +19,7 @@
     "pg-promise": "^11.6.0"
   },
   "devDependencies": {
+    "cypress-fill-command": "^1.0.2",
     "cypress-mochawesome-reporter": "^3.8.2"
   }
 }

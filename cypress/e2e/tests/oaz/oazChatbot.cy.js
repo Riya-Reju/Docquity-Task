@@ -1,5 +1,5 @@
-import { generateRandomNumber, dataBaseQueryForThiland } from "../../utils";
-import {oazchatbotPage as oaz} from "../../pages/pages";
+import { generateRandomNumber, dataBaseQueryForThiland } from "../../../utils";
+import {oazchatbotPage as oaz} from "../../../pages/pages";
 
 describe("OAZ Chatbot", () => {
   let data;

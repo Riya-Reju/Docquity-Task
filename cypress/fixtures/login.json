@@ -1,8 +1,10 @@
-[
-    {
+{
+    "countries": [
+        {
         "country": "Philippines"
-    },
-    {
+        },
+        {
         "country": "Thailand"
-    }
+        }
 ]
+}

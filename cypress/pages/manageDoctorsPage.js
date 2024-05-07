@@ -8,11 +8,20 @@ class manageDoctorPage{
         dropdownMenuRejectButton: () => cy.get('#commonListing > :nth-child(1) > :nth-child(10) .dropdown-item.rejectDoctor'),
         dropdownEditButton: () => cy.get('#commonListing > :nth-child(1) > :nth-child(10) .dropdown-item').contains('View or Edit Details'),
         prcNumberTextField: () => cy.get('#prcNumber'),
+        emailIdFromManageDoctorPage: () => cy.get('#commonListing > :nth-child(1) > :nth-child(4)'),
         emailIdText: () => cy.get(':nth-child(1) > .text-break'),
         phoneNumberText: () => cy.get(':nth-child(6) > p'),
-        editButtonForDoctorProfessionalDetails: () => cy.get('.updateDetailsEditButton'),
+        editButtonForDoctorProfessionalDetails: () => cy.get('#professionalDetails .updateDetailsEditButton'),
+        updateButtonForDoctorProfessionalDetails: () => cy.get('#updateProfessionalButton'),
         manageDoctorsFromBreadCrumbs: () => cy.get('.breadcrumb-item').contains("Manage Doctors"),
-        verifiedTab: () => cy.get('#pills-verified-tab')
+        
+        
+        rejectReasonTextArea: () => cy.get('#reject_reason'),
+        rejectSubmitReason: () => cy.get('#rejectDoctorSubmitBtn'),
+        filterIcon: () => cy.get('.icon-filter'),
+        rejectEmailField: () => cy.get('#emailReject', { timeout: 10000 }),
+        rejectFilterApplyButton : () => cy.get('#rejectedDoctorFilter .adminFilter__action button.btn-danger').contains('Apply').should('be.visible'),
+        
          
     }
 
@@ -36,17 +45,16 @@ class manageDoctorPage{
         this.elements.dropdownEditButton().click()
     }
 
-    clickVerifiedTab(){
-        this.elements.verifiedTab().click()
-    }
+   
 
     getPrcNumberText(){
         this.elements.prcNumberTextField().invoke('val').then(prcNumber => {
             if (!prcNumber) {
                 // If the input field is empty, add a random value
+                this.elements.editButtonForDoctorProfessionalDetails().click();
                 const randomValue = Math.random().toString(36).substring(7); // Generate a random string
-                this.elements.prcNumberTextField().type(randomValue);
-                this.elements.editButtonForDoctorProfessionalDetails();
+                this.elements.prcNumberTextField().type(randomValue).wait(4000);
+                this.elements.updateButtonForDoctorProfessionalDetails().should('not.have.class', 'disabledButton').contains('Update').click({force: true})
                 this.elements.manageDoctorsFromBreadCrumbs().click()
             } else {
                 // If the PRC number field is not empty
@@ -54,6 +62,19 @@ class manageDoctorPage{
             }
         });
     }
+
+    writeRejectReason(){
+        const randomValue = Math.random().toString(36).substring(7);
+        this.elements.rejectReasonTextArea().type(randomValue)
+        this.elements.rejectSubmitReason().click()
+    }
+
+    writeRejectEmail(email){
+        this.elements.filterIcon().click().wait(2000)
+        this.elements.rejectEmailField().type(email)
+    }
+
+    
 
     getEmailId(){
         this.elements.emailIdText().invoke('val')
@@ -63,6 +84,17 @@ class manageDoctorPage{
         this.elements.phoneNumberText().invoke('val')
     }
 
+    async getEmailFromNotVerifiedTable() {
+        const $value = await this.elements.emailIdFromManageDoctorPage();
+        console.log("email value", $value.text())
+        return $value.text();
+    }
+
+    clickRejectEmailApplyButton(){
+        this.elements.rejectFilterApplyButton().click().wait(2000)
+    }
+
+   
 
     
 }

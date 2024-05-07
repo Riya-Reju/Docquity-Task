@@ -33,7 +33,7 @@ module.exports = defineConfig({
         },
       });
     },
-    specPattern: "cypress/e2e/tests/*cy.js",
+    specPattern: "cypress/e2e/tests/*/*cy.js",
     defaultCommandTimeout: 8000,
     viewportHeight: 720,
     viewportWidth: 1280,

@@ -23,7 +23,7 @@ class oazchatbotPage {
   };
 
   typeMobileNumber(mobileNumber) {
-    this.elements.mobileNumberField().type(mobileNumber);
+    this.elements.mobileNumberField().fill(mobileNumber);
   }
   clickOnLetsGetStartedBtn() {
     this.elements.letsGetStartedBtn().click();
@@ -32,7 +32,7 @@ class oazchatbotPage {
     this.elements.programNameField().type(programName);
   }
   typeOtp(otp) {
-    this.elements.otpField().type(otp);
+    this.elements.otpField().fill(otp);
   }
   clickOnSaveAndProceedBtn() {
     this.elements.saveAndProccedBtn().click();
@@ -51,16 +51,16 @@ class oazchatbotPage {
     this.elements.submitBtn().click();
   }
   typeFirstName(firstName) {
-    this.elements.firstNameField().type(firstName);
+    this.elements.firstNameField().fill(firstName);
   }
   typeMiddleName(middleName) {
-    this.elements.middleNameField().type(middleName);
+    this.elements.middleNameField().fill(middleName);
   }
   typeLastName(lastName) {
-    this.elements.lastNameField().type(lastName);
+    this.elements.lastNameField().fill(lastName);
   }
   typeCaregiverName(caregiverName) {
-    this.elements.caregiverNameField().type(caregiverName);
+    this.elements.caregiverNameField().fill(caregiverName);
   }
 }
 
