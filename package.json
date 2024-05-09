@@ -15,7 +15,10 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@faker-js/faker": "^8.4.1",
     "cypress": "^13.7.0",
+    "cypress-mysql": "^1.0.2",
+    "mysql": "^2.18.1",
     "pg-promise": "^11.6.0"
   },
   "devDependencies": {

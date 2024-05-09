@@ -2,26 +2,27 @@ const { defineConfig } = require("cypress");
 const { db } = require("./dbConfig");
 
 module.exports = defineConfig({
-  projectId: 'pcnwih',
-  reporter: 'cypress-mochawesome-reporter',
+  projectId: "pcnwih",
+  reporter: "cypress-mochawesome-reporter",
   reporterOptions: {
     charts: true,
-    reportPageTitle: 'custom-title',
+    reportPageTitle: "custom-title",
     embeddedScreenshots: true,
     inlineAssets: true,
     saveAllAttempts: false,
     videoOnFailOnly: true,
-    "video": true,
+    video: true,
   },
-  env:{
-    chatbotUrl: "https://dev.docquitycare.com/patient/PHM177?pap=27&country=TH"
+  env: {
+    chatbotUrl: "https://dev.docquitycare.com/patient/PHM177?pap=27&country=TH",
+    pharmaPageUrl: "https://dev.docquitycare.com/pharma/Nova/TH?code=PHM408",
   },
   e2e: {
     setupNodeEvents(on, config) {
-      require('cypress-mochawesome-reporter/plugin')(on);
+      require("cypress-mochawesome-reporter/plugin")(on);
       on("task", {
         dataBaseThiland(query) {
-          if(typeof query !== "string"){
+          if (typeof query !== "string") {
             query = String(query);
           }
           return db.any(query);
@@ -30,5 +31,8 @@ module.exports = defineConfig({
     },
     specPattern: "cypress/e2e/tests/*/*cy.js",
     defaultCommandTimeout: 8000,
+    viewportHeight: 1080,
+    viewportWidth: 1360,
+    // testIsolation: false
   },
 });

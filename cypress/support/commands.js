@@ -28,6 +28,10 @@ Cypress.Commands.add('dynamicDropDown',(element, searchText)=>{
   });
 })
 
+Cypress.Commands.add("staticDropdown", (element, text)=>{
+  return cy.get(element).select(text);
+})
+
 //
 //
 // -- This is a child command --

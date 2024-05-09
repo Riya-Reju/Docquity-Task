@@ -1,3 +1,5 @@
+import { faker } from '@faker-js/faker';
+
 /// <reference types="cypress"/>
 
 const generateRandomNumber = (number) => {
@@ -17,4 +19,11 @@ const dataBaseQueryForThiland = (query, index, fieldName) => {
   });
 };
 
-export { generateRandomNumber, dataBaseQueryForThiland };
+const generateRandomData = () => {
+  const firstName = faker.name.firstName();
+  const lastName = faker.name.lastName();
+  const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}@${faker.internet.domainName()}`;
+  return { firstName, lastName, email };
+};
+
+export { generateRandomNumber, dataBaseQueryForThiland, generateRandomData };
