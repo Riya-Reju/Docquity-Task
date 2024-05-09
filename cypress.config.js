@@ -2,16 +2,16 @@ const { defineConfig } = require("cypress");
 const { db } = require("./dbConfig");
 
 module.exports = defineConfig({
-  projectId: 'pcnwih',
-  reporter: 'cypress-mochawesome-reporter',
+  projectId: "pcnwih",
+  reporter: "cypress-mochawesome-reporter",
   reporterOptions: {
     charts: true,
-    reportPageTitle: 'custom-title',
+    reportPageTitle: "custom-title",
     embeddedScreenshots: true,
     inlineAssets: true,
     saveAllAttempts: false,
     videoOnFailOnly: true,
-    "video": true,
+    video: true,
   },
   env:{
     papUrl: "https://dev.docquityclinic.com/admin/login",
@@ -25,14 +25,15 @@ module.exports = defineConfig({
     approverEmailId: "hirak_approver@yopmail.com",
     approverPassword: "Docquitycare",
     supervisorEmailId: "hirak_supervisor@yopmail.com",
-    supervisorPassword: "Docquitycare"
+    supervisorPassword: "Docquitycare",
+    pharmaPageUrl: "https://dev.docquitycare.com/pharma/Nova/TH?code=PHM408",
   },
   e2e: {
     setupNodeEvents(on, config) {
-      require('cypress-mochawesome-reporter/plugin')(on);
+      require("cypress-mochawesome-reporter/plugin")(on);
       on("task", {
         dataBaseThiland(query) {
-          if(typeof query !== "string"){
+          if (typeof query !== "string") {
             query = String(query);
           }
           return db.any(query);
@@ -41,8 +42,8 @@ module.exports = defineConfig({
     },
     specPattern: "cypress/e2e/tests/*/*cy.js",
     defaultCommandTimeout: 8000,
-    viewportHeight: 720,
-    viewportWidth: 1280,
-    testIsolation: true
+    viewportHeight: 1080,
+    viewportWidth: 1360,
+    // testIsolation: false
   },
 });

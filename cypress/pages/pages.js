@@ -7,6 +7,9 @@ import managePharmaPage from './admin/managePharmaPage';
 import addResourcesPopUp from './admin/addResources';
 import docCareloginPage from './docquityCare/docCareloginPage';
 import transcriptionPage from "./docquityCare/transcriptionSupervisor";
+import pharmaPage from "./pharmaPage/pharmaPage";
+import privacyPolicyPage from "./pharmaPage/privacyPolicyPage";
+import doctorSignupPage from "./pharmaPage/doctorSignupPage";
 
 export {
     oazchatbotPage,
@@ -17,5 +20,8 @@ export {
     managePharmaPage,
     addResourcesPopUp,
     docCareloginPage,
-    transcriptionPage
+    transcriptionPage,
+    pharmaPage,
+    privacyPolicyPage,
+    doctorSignupPage
 }
