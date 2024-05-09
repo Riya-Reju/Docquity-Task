@@ -20,7 +20,9 @@ Cypress.Commands.add('singleFileUpload', (element) => {
 
 Cypress.Commands.add('dynamicDropDown',(element, searchText)=>{
   return cy.get(element).each(($el, index, $list) => {
-    if ($el.text() === searchText) {
+    const text = $el.text();
+    cy.log(element,searchText,text, $el)
+    if (text.includes(searchText)) {
       cy.wrap($el).click();
     } else {
       cy.log("searchText not found");

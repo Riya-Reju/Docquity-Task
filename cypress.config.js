@@ -20,7 +20,12 @@ module.exports = defineConfig({
     chatbotUrl: "https://dev.docquitycare.com/patient/PHM177?pap=27&country=TH",
     userEmail: "admin@docquity.com",
     userPassword: "test@123",
-    dummyUrl: "https://rahulshettyacademy.com/AutomationPractice/"
+    dummyUrl: "https://rahulshettyacademy.com/AutomationPractice/",
+    docquityCareUrl: "https://dev.docquitycare.com/",
+    approverEmailId: "hirak_approver@yopmail.com",
+    approverPassword: "Docquitycare",
+    supervisorEmailId: "hirak_supervisor@yopmail.com",
+    supervisorPassword: "Docquitycare"
   },
   e2e: {
     setupNodeEvents(on, config) {
@@ -38,5 +43,6 @@ module.exports = defineConfig({
     defaultCommandTimeout: 8000,
     viewportHeight: 720,
     viewportWidth: 1280,
+    testIsolation: true
   },
 });

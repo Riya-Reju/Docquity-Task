@@ -5,6 +5,8 @@ import rejectDoctorPage from "./admin/rejectDoctorPage";
 import approveDoctorPage from "./admin/approveDoctorPage";
 import managePharmaPage from './admin/managePharmaPage';
 import addResourcesPopUp from './admin/addResources';
+import docCareloginPage from './docquityCare/docCareloginPage';
+import transcriptionPage from "./docquityCare/transcriptionSupervisor";
 
 export {
     oazchatbotPage,
@@ -13,5 +15,7 @@ export {
     rejectDoctorPage,
     approveDoctorPage,
     managePharmaPage,
-    addResourcesPopUp
+    addResourcesPopUp,
+    docCareloginPage,
+    transcriptionPage
 }

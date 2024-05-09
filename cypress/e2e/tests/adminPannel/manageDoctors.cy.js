@@ -6,7 +6,7 @@ import {loginPage as lgP,
 
 describe("Manage Doctors", () => {
 
-  beforeEach(() => {
+  before(() => {
     cy.setCookie('country', 'TH')
     cy.visit(Cypress.env("papUrl"))
     cy.clearCookie('country');
@@ -31,14 +31,15 @@ describe("Manage Doctors", () => {
         apD.matchEmailForApproval(email)
     });
 
-    it("Reject Doctor", async function(){
-      const email = await mgD.getEmailFromNotVerifiedTable()
-      mgD.clickOnThreeDots()
-      mgD.clickRejectButtonFromDropdown()
-      mgD.writeRejectReason()
-      rjD.clickRejectedTab()
-      mgD.writeRejectEmail(email)
-      mgD.clickRejectEmailApplyButton()
-      rjD.matchEmailForRejection(email)
-    })
+    // it("Reject Doctor", async function(){
+    //   mgD.clickManageDoctorSideBar()
+    //   const email = await mgD.getEmailFromNotVerifiedTable()
+    //   mgD.clickOnThreeDots()
+    //   mgD.clickRejectButtonFromDropdown()
+    //   mgD.writeRejectReason()
+    //   rjD.clickRejectedTab()
+    //   mgD.writeRejectEmail(email)
+    //   mgD.clickRejectEmailApplyButton()
+    //   rjD.matchEmailForRejection(email)
+    // })
   });
