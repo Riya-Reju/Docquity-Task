@@ -10,6 +10,9 @@ import transcriptionPage from "./docquityCare/transcriptionSupervisor";
 import pharmaPage from "./pharmaPage/pharmaPage";
 import privacyPolicyPage from "./pharmaPage/privacyPolicyPage";
 import doctorSignupPage from "./pharmaPage/doctorSignupPage";
+import addDoctorPage from "./docquityCare/addDoctor";
+import addDoctorThailandPage from './docquityCare/addDoctorThailand';
+import patientList from './docquityCare/patientList';
 
 export {
     oazchatbotPage,
@@ -23,5 +26,8 @@ export {
     transcriptionPage,
     pharmaPage,
     privacyPolicyPage,
-    doctorSignupPage
+    doctorSignupPage,
+    addDoctorPage,
+    addDoctorThailandPage,
+    patientList
 }
