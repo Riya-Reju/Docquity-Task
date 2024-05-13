@@ -10,7 +10,7 @@ describe("Doctor registration", () => {
 
   it("Verify user is able to sign-up as a doctor", () => {
     const { firstName, lastName, email } = generateRandomData();
-    cy.visit(Cypress.env("pharmaPageUrl"));
+    cy.visit(Cypress.env("pharmaPageUrlTH"));
     pharmaPage.clickSignUpAsDoctorBtn();
     doctorSignupPage.clikOnEmailIdRadioButton();
     doctorSignupPage.typeDoctorEmailId(email);

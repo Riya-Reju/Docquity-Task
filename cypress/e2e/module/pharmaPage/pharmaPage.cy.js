@@ -8,7 +8,7 @@ describe("Verify pharma page", () => {
     });
   });
   beforeEach(() => {
-    cy.visit(Cypress.env("pharmaPageUrl"));
+    cy.visit(Cypress.env("pharmaPageUrlTH"));
   });
 
   it("Verify the navbar content", () => {

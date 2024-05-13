@@ -1,11 +1,11 @@
 import { pharmaPage } from "../../../pages/pages";
 import { generateRandomData, generateRandomNumber} from "../../../utils";
 
-describe("Patient chatbot", () => {
+describe("Patient chatbot for thailand", () => {
   let data;
   before(() => {
     //Load fixture files
-    cy.fixture("./pharmaPage/chatbotData").then((chatbotdata) => {
+    cy.fixture("./pharmaPage/chatbotDataForTH").then((chatbotdata) => {
       data = chatbotdata;
     });
     // Intercept the PATCH API call
@@ -14,7 +14,7 @@ describe("Patient chatbot", () => {
 
   it("Verify user is able to register as a new patient", () => {
     const { firstName, lastName, email } = generateRandomData();
-    cy.visit(Cypress.env("pharmaPageUrl"));
+    cy.visit(Cypress.env("pharmaPageUrlTH"));
     cy.wait(2000);
     pharmaPage.clickOnChatbot();
     pharmaPage.clickOnRegisterProgramBtn();
@@ -22,7 +22,7 @@ describe("Patient chatbot", () => {
     pharmaPage.enterEmailId(email);
     pharmaPage.clickOnLetsGetStartedBtn();
     pharmaPage.typeProgramNameOrDrugName(data.patientDetails[0].programNameOrDrugName);
-    pharmaPage.selectAdvancedBreastCancer7month();
+    pharmaPage.selectAdvancedBreastCancer7month(data.patientDetails[0].programNameOrDrugName);
     pharmaPage.clickOnSubmitAndProceedBtn();
     pharmaPage.typePatientConsentDate();
     pharmaPage.clickOnAcceptAndProceedBtn();
@@ -53,13 +53,13 @@ describe("Patient chatbot", () => {
     pharmaPage.typePatientHnForShippingHospital(data.patientDetails[0].patientHnForShippingHospital);
     pharmaPage.selectSecurityProfile(data.patientDetails[0].securityProfileType);
     pharmaPage.clickOnSaveAndProccedBtn();
-    pharmaPage.selectThaiIdCard();
+    pharmaPage.selectPatientCardType(data.patientDetails[0].patientCardType);
     pharmaPage.typeIdCardNumber(data.patientDetails[0].idCardNumber);
     pharmaPage.clickOnSubmitApplication();
 
     cy.wait("@patchPatientProfile").then((interception) => {
       const requestPayload = interception.request.body;
-      cy.writeFile("cypress/fixtures/pharmaPage/userData.json", requestPayload);
+      cy.writeFile("cypress/fixtures/pharmaPage/userDataForTH.json", requestPayload);
     });
   });
 });
