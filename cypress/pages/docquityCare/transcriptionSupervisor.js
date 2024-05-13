@@ -152,9 +152,13 @@ for(var i=1; i<3; i++){
         this.elements.backButton().click().wait(2000)
     }
 
-    verifyApprovedDetailsApprover(){
-        
+    verifyApprovedDetailsApprover(nameVerified){
+        this.elements.verifiedTab().click()
+        this.elements.verifiedName().invoke('text').then((text) => {
+            expect(text.trim().toLowerCase()).to.equal(nameVerified.trim().toLowerCase())
+        });
     }
+
     verifyApprovedDetails(nameVerified){
         this.elements.approvedTab().click()
         this.elements.verifiedName().invoke('text').then((text) => {

@@ -25,7 +25,7 @@ it("Approver Accept ", async function () {
     tsP.verifyPrescriptionDate()
     tsP.approvePatientDetails()
     tsP.clickBackButton()
-    tsP.verifyApprovedDetails(name)
+    tsP.verifyApprovedDetailsApprover(name)
     })
 
 
