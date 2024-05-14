@@ -14,6 +14,8 @@ import addDoctorPage from "./docquityCare/addDoctorPagePH";
 import addDoctorThailandPage from './docquityCare/addDoctorPageTH';
 import patientList from './docquityCare/patientListPage';
 import transcriptionPopfRfPage from './docquityCare/transcriptionPopfRfPage';
+import storeOperatorPage from './docquityCare/storeOperatorPage'
+
 export {
     oazchatbotPage,
     loginPage,
@@ -30,5 +32,6 @@ export {
     addDoctorPage,
     addDoctorThailandPage,
     patientList,
-    transcriptionPopfRfPage
+    transcriptionPopfRfPage,
+    storeOperatorPage
 }

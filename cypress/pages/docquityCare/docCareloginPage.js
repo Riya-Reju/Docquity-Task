@@ -1,7 +1,7 @@
 class docCareloginPage{
     elements={
         countryDropdown: () => cy.get('.p-dropdown-label'),
-        slectCountry: () => cy.get('.ng-star-inserted').contains('thailand'),
+        slectCountry: () => cy.get('.ng-star-inserted').contains('philippines'),
         emailIdField: () => cy.get('[placeholder="youremailid@docquity.com"]').should('be.visible'),
         passwordField: () => cy.get('[placeholder="Your Password"]'),
         loginButton: () => cy.get('button.btn.btn-success.btn-block.mt-3').contains('Log in'),

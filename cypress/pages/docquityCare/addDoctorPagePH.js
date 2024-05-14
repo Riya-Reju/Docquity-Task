@@ -39,12 +39,6 @@ class addDoctorPage{
         this.elements.successText().contains('Profile successfully created')
         this.elements.successOkButton().click()
         
-        
-        
-
-        
-        //Upload
-        //Dropdown 2
     }
 
 }

@@ -31,6 +31,10 @@ module.exports = defineConfig({
     thailandSupervisorEmailId: "devth_super@yopmail.com",
     thailandSupervisorPassword: "Docquitycare",
     pharmaPageUrl: "https://dev.docquitycare.com/pharma/Nova/TH?code=PHM408",
+    storeOperatorEmailIdPH: "hirak_store@yopmail.com",
+    storeOperatorPasswordPH: "Docquitycare",
+    storeOperatorEmailIdTH: "riya_store@yopmail.com",
+    storeOperatorPasswordTH: "Docquitycare",
   },
   e2e: {
     setupNodeEvents(on, config) {
