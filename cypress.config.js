@@ -28,6 +28,8 @@ module.exports = defineConfig({
     supervisorPassword: "Docquitycare",
     thailandApproverEmailId: "riya_approver@yopmail.com",
     thailandApproverPassword: "Docquity@care",
+    thailandSupervisorEmailId: "devth_super@yopmail.com",
+    thailandSupervisorPassword: "Docquitycare",
     pharmaPageUrl: "https://dev.docquitycare.com/pharma/Nova/TH?code=PHM408",
   },
   e2e: {

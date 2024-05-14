@@ -6,14 +6,14 @@ import approveDoctorPage from "./admin/approveDoctorPage";
 import managePharmaPage from './admin/managePharmaPage';
 import addResourcesPopUp from './admin/addResources';
 import docCareloginPage from './docquityCare/docCareloginPage';
-import transcriptionPage from "./docquityCare/transcriptionSupervisor";
+import transcriptionPage from "./docquityCare/transcriptionPage";
 import pharmaPage from "./pharmaPage/pharmaPage";
 import privacyPolicyPage from "./pharmaPage/privacyPolicyPage";
 import doctorSignupPage from "./pharmaPage/doctorSignupPage";
-import addDoctorPage from "./docquityCare/addDoctor";
-import addDoctorThailandPage from './docquityCare/addDoctorThailand';
-import patientList from './docquityCare/patientList';
-
+import addDoctorPage from "./docquityCare/addDoctorPagePH";
+import addDoctorThailandPage from './docquityCare/addDoctorPageTH';
+import patientList from './docquityCare/patientListPage';
+import transcriptionPopfRfPage from './docquityCare/transcriptionPopfRfPage';
 export {
     oazchatbotPage,
     loginPage,
@@ -29,5 +29,6 @@ export {
     doctorSignupPage,
     addDoctorPage,
     addDoctorThailandPage,
-    patientList
+    patientList,
+    transcriptionPopfRfPage
 }
