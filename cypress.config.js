@@ -35,6 +35,8 @@ module.exports = defineConfig({
     storeOperatorPasswordPH: "Docquitycare",
     storeOperatorEmailIdTH: "riya_store@yopmail.com",
     storeOperatorPasswordTH: "Docquitycare",
+    pharmaPageUrlTH: "https://dev.docquitycare.com/pharma/Nova/TH?code=PHM408",
+    pharmaPageUrlPH: "https://dev.docquitycare.com/pharma/iNOV?code=PHM11",
   },
   e2e: {
     setupNodeEvents(on, config) {
@@ -48,7 +50,7 @@ module.exports = defineConfig({
         },
       });
     },
-    specPattern: "cypress/e2e/tests/*/*cy.js",
+    specPattern: "cypress/e2e/**/*cy.js",
     defaultCommandTimeout: 8000,
     viewportHeight: 1080,
     viewportWidth: 1360,

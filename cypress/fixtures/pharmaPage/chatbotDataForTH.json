@@ -20,7 +20,8 @@
       "idCardNumber": "0001",
       "hospitalDispensingName": "Mercy Medical help test Center",
       "hospitalUserName": "Mercy staff S",
-      "securityProfileType": "CSMBS"
+      "securityProfileType": "CSMBS",
+      "patientCardType": "Thai ID card"
     }
   ]
 }

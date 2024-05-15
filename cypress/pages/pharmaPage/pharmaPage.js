@@ -23,7 +23,7 @@ class pharmaPage {
     lastNameField: () => cy.get("input[placeholder='Enter your last name']"),
     patientInitialsNameField: () => cy.get("input[placeholder='Enter Patient Initials']"),
     dobField: () => cy.get("input[placeholder='DD MMM YYYY']"),
-    genderDropdown: () => cy.get("select[ng-reflect-name='gender']"),
+    genderDropdown: "select[ng-reflect-name='gender']",
     addressField: ()=> cy.get("textarea[placeholder='Enter Address']"),
     subDistrictField: ()=> cy.get("input[placeholder='Enter Sub District']"),
     hospitalOfTreatmentField: ()=> cy.contains("Select Hospital"),
@@ -40,7 +40,10 @@ class pharmaPage {
     patientConsentDate: ()=>cy.get("input[placeholder='Select Patient Consent Date']"),
     patientTestDate:() => cy.get('.p-datepicker-today > .ng-tns-c64-9'),
     hospitalDropdown: "ul[role='listbox']",
-    nationalHealthSecurityProfileField: "select[ng-reflect-name='securityProfile']"
+    nationalHealthSecurityProfileField: "select[ng-reflect-name='securityProfile']",
+    uploadPrescriptionPaperBtn: ()=> cy.get('input[type="file"]'),
+    startDateOfAdminstration: ()=> cy.get("input[placeholder='Select Date']"),
+    discountField: ()=> cy.get("input[ng-reflect-name='discount']"),
   };
 
   verifyProgramTabIsVisible() {
@@ -89,7 +92,7 @@ class pharmaPage {
     this.element.programOrDrugNameField().type(programOrDrugName);
   }
   clickOnSubmitAndProceedBtn() {
-    this.element.submitAndProceedBtn().click();
+    this.element.submitAndProceedBtn().click({force:true});
   }
   clickOnAcceptAndProceedBtn() {
     this.element.acceptAndProceedBtn().click();
@@ -102,6 +105,9 @@ class pharmaPage {
   }
   typeDoctorConsentDate(date){
     this.element.doctorConstentDateField().type(date);
+  }
+  typeStartDateOfAdminstration(date){
+    this.element.startDateOfAdminstration().type(date);
   }
   typePatientConsentDate(){
     this.element.patientConsentDate().click();
@@ -155,8 +161,11 @@ class pharmaPage {
   clickOnselectUserDropdown(){
     this.element.selectUserField().click();
   }
-  selectThaiIdCard(){
-    cy.staticDropdown(this.element.idCardType, "Thai ID card")
+  selectPatientCardType(cardType){
+    cy.staticDropdown(this.element.idCardType, cardType)
+  }
+  selectGender(genderType){
+    cy.staticDropdown(this.element.genderDropdown, genderType)
   }
   typeIdCardNumber(idCardNumber){
     this.element.idCradNumberField().fill(idCardNumber);
@@ -164,14 +173,17 @@ class pharmaPage {
   clickOnSubmitApplication(){
     this.element.submitApplicationBtn().click();
   }
-  selectAdvancedBreastCancer7month(){
-    cy.dynamicDropDown(this.element.programOrDrugNameDropdown,"Advanced Breast Cancer 7-month Cost Cap Patient Access Program(POP20200777)");
+  selectAdvancedBreastCancer7month(programNameOrDrugName){
+    cy.dynamicDropDown(this.element.programOrDrugNameDropdown, programNameOrDrugName);
+  }
+  selectHopeKaninoMan(programNameOrDrugName){
+    cy.dynamicDropDown(this.element.programOrDrugNameDropdown, programNameOrDrugName);
   }
   clickOnOrderDetailText(){
     this.element.orderDetailText().click();
   }
   clickOnDobText(){
-    this.element.dobText().click();
+    this.element.dobText().click({force: true});
   }
   hospitalSearch(){
     cy.dynamicDropDown(this.element.hospitalDropdown, "Mercy Medical help test Center");
@@ -181,6 +193,19 @@ class pharmaPage {
   }
   selectSecurityProfile(profileType){
     cy.staticDropdown(this.element.nationalHealthSecurityProfileField, profileType);
+  }
+  uploadPrescriptionPaper(file){
+    this.element.uploadPrescriptionPaperBtn().invoke('show');
+    this.element.uploadPrescriptionPaperBtn().attachFile(`./images/${file}`);
+    cy.wait(8000);
+  }
+  uploadPatientID(file){
+    cy.get('input[type="file"]').invoke('show').then(()=>{
+      cy.get('input[type="file"]').attachFile(file);
+    })
+  }
+  typeDiscount(discount){
+    this.element.discountField().fill(discount);
   }
 }
 module.exports = new pharmaPage();

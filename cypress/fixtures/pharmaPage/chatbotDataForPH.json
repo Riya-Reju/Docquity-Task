@@ -1,0 +1,12 @@
+{
+    "programNameOrDrugName": "Hope, Kanino MAN",
+    "papPrescribingDoctorName": "Dr hirak",
+    "firstName": "Hirak",
+    "lastName": "Medhi",
+    "patientInitial": "HM",
+    "dob": "08 May 2024",
+    "patientAddress": "Test address",
+    "gender": "Male",
+    "startDateOfAdminstration": "13 May 2024",
+    "prescriptionImage": "image.png"
+}

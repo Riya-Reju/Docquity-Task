@@ -9,6 +9,7 @@
     "chromeTest": "npm run test -- --b chrome",
     "recordedDasboardTest": "npm run test -- --record --key cc519384-de05-412e-91cf-bae2bf12f448 --reporter mochawesome",
     "dev": "npm run headedTest --  --spec cypress/e2e/tests/*cy.js  --reporter mochawesome --env chatbotUrl='https://dev.docquitycare.com/patient/PHM177?pap=27&country=TH'",
+    "p0ph": "npm run headedTest -- --spec cypress/e2e/p0/*cy.js --reporter mochawesome --env pharmaPageUrlPH='https://dev.docquitycare.com/pharma/iNOV?code=PHM11'",
     "beta": "npm run headedTest --  --spec cypress/e2e/tests/*cy.js  --reporter mochawesome -b chrome --env chatbotUrl='https://beta.docquitycare.com/patient/PHM177?pap=27&country=TH'"
   },
   "keywords": [],
@@ -17,6 +18,7 @@
   "dependencies": {
     "@faker-js/faker": "^8.4.1",
     "cypress": "^13.7.0",
+    "cypress-file-upload": "^5.0.8",
     "cypress-mysql": "^1.0.2",
     "mysql": "^2.18.1",
     "pg-promise": "^11.6.0"
