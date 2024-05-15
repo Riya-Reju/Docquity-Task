@@ -1,15 +1,15 @@
 {
   "stats": {
-    "suites": 2,
-    "tests": 2,
+    "suites": 3,
+    "tests": 3,
     "passes": 2,
     "pending": 0,
-    "failures": 0,
-    "start": "2024-05-12T17:03:37.261Z",
-    "end": "2024-05-12T17:05:07.457Z",
-    "duration": 90196,
-    "testsRegistered": 2,
-    "passPercent": 100,
+    "failures": 1,
+    "start": "2024-05-15T05:01:07.764Z",
+    "end": "2024-05-15T05:02:06.546Z",
+    "duration": 58782,
+    "testsRegistered": 3,
+    "passPercent": 66.66666666666666,
     "pendingPercent": 0,
     "other": 0,
     "hasOther": false,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "a9c2f7b9-e103-4d10-9b3f-85ece1ea8480",
+      "uuid": "95a97053-c5da-4ab0-b88b-f0bb3a5dee4d",
       "title": "",
       "fullFile": "cypress/e2e/p0/ph.cy.js",
       "file": "cypress/e2e/p0/ph.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "b3a6cf85-3bdc-47d9-b209-441879d905ee",
+          "uuid": "00a7dbf6-7030-470c-a7b2-4f0669b11322",
           "title": "Patient chatbot for philippine",
           "fullFile": "",
           "file": "",
@@ -38,35 +38,78 @@
               "title": "Verify user is able to register as a new patient",
               "fullTitle": "Patient chatbot for philippine Verify user is able to register as a new patient",
               "timedOut": null,
-              "duration": 78448,
+              "duration": 38240,
               "state": "passed",
               "speed": "slow",
               "pass": true,
               "fail": false,
               "pending": false,
               "context": null,
-              "code": "const {\n  firstName,\n  lastName,\n  email\n} = (0, _utils.generateRandomData)();\ncy.visit(Cypress.env(\"pharmaPageUrlPH\"));\ncy.wait(2000);\n_pages.pharmaPage.clickOnChatbot();\n_pages.pharmaPage.clickOnRegisterProgramBtn();\n_pages.pharmaPage.enterMobileNumber((0, _utils.generateRandomNumber)(9000000000));\n_pages.pharmaPage.enterEmailId(email);\n_pages.pharmaPage.clickOnLetsGetStartedBtn();\n_pages.pharmaPage.typeProgramNameOrDrugName(data.programNameOrDrugName);\n_pages.pharmaPage.selectHopeKaninoMan();\n_pages.pharmaPage.clickOnSubmitAndProceedBtn();\n_pages.pharmaPage.clickOnAcceptAndProceedBtn();\n_pages.pharmaPage.uploadPrescriptionPaper(data.prescriptionImage);\n_pages.pharmaPage.typePapPrescribingDoctorName(data.papPrescribingDoctorName);\n_pages.pharmaPage.typeStartDateOfAdminstration(data.startDateOfAdminstration);\n_pages.pharmaPage.clickOnSaveAndProccedBtn();\n_pages.pharmaPage.typeFirstName(firstName);\n_pages.pharmaPage.typelastName(lastName);\n_pages.pharmaPage.typeDob(data.dob);\n_pages.pharmaPage.clickOnDobText();\n_pages.pharmaPage.selectGender(data.gender);\n_pages.pharmaPage.clickOnSaveAndProccedBtn();\ncy.pause();\n_pages.pharmaPage.clickOnSubmitApplication();\ncy.wait(\"@patchPatientProfile\").then(interception => {\n  const requestPayload = interception.request.body;\n  cy.writeFile(\"cypress/fixtures/pharmaPage/userDataForPH.json\", requestPayload);\n});",
+              "code": "const {\n  firstName,\n  lastName,\n  email\n} = (0, _utils.generateRandomData)();\ncy.visit(Cypress.env(\"pharmaPageUrlPH\"));\ncy.wait(2000);\n_pages.pharmaPage.clickOnChatbot();\n_pages.pharmaPage.clickOnRegisterProgramBtn();\n_pages.pharmaPage.enterMobileNumber((0, _utils.generateRandomNumber)(9000000000));\n_pages.pharmaPage.enterEmailId(email);\n_pages.pharmaPage.clickOnLetsGetStartedBtn();\n_pages.pharmaPage.typeProgramNameOrDrugName(data.programNameOrDrugName);\n_pages.pharmaPage.selectHopeKaninoMan(data.programNameOrDrugName);\n_pages.pharmaPage.clickOnSubmitAndProceedBtn();\n_pages.pharmaPage.clickOnAcceptAndProceedBtn();\n_pages.pharmaPage.uploadPrescriptionPaper(data.prescriptionImage);\n_pages.pharmaPage.typePapPrescribingDoctorName(data.papPrescribingDoctorName);\n_pages.pharmaPage.typeStartDateOfAdminstration(data.startDateOfAdminstration);\n_pages.pharmaPage.clickOnSaveAndProccedBtn();\n_pages.pharmaPage.typeFirstName(firstName);\n_pages.pharmaPage.typelastName(lastName);\n_pages.pharmaPage.typeDob(data.dob);\n_pages.pharmaPage.clickOnDobText();\n_pages.pharmaPage.selectGender(data.gender);\n_pages.pharmaPage.clickOnSaveAndProccedBtn();\n// cy.pause();\n// pharmaPage.clickOnSubmitApplication();\ncy.wait(\"@patchPatientProfile\").then(interception => {\n  const requestPayload = interception.request.body;\n  cy.writeFile(\"cypress/fixtures/pharmaPage/userDataForPH.json\", requestPayload);\n});",
               "err": {},
-              "uuid": "663c9f06-c44f-4ba5-bb98-f3015e8ccff1",
-              "parentUUID": "b3a6cf85-3bdc-47d9-b209-441879d905ee",
+              "uuid": "cef64b87-267f-4a95-9391-c1d0015ee35d",
+              "parentUUID": "00a7dbf6-7030-470c-a7b2-4f0669b11322",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "663c9f06-c44f-4ba5-bb98-f3015e8ccff1"
+            "cef64b87-267f-4a95-9391-c1d0015ee35d"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 78448,
+          "duration": 38240,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
         },
         {
-          "uuid": "329aca54-af47-437e-9bd0-a83f0f8662dc",
+          "uuid": "5127b3de-ab84-4d4b-ac2c-89e949c7c359",
+          "title": "Approver DocquityCare",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Approver Accept ",
+              "fullTitle": "Approver DocquityCare Approver Accept ",
+              "timedOut": null,
+              "duration": 6835,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": "{\n  \"title\": \"cypress-mochawesome-reporter-screenshots\",\n  \"value\": [\n    [\n      \"/ph.cy.js/Approver DocquityCare -- Approver Accept (failed).png\"\n    ]\n  ]\n}",
+              "code": "_pages.transcriptionPage.slectPharma();\nconst name = await _pages.transcriptionPage.verifyDetailsFromPending();\n_pages.transcriptionPage.clickPendingVeiwDetail();\n_pages.transcriptionPage.addDrug();\n_pages.transcriptionPage.addDoctorMrn();\n_pages.transcriptionPage.verifyPrescriptionDate();\n_pages.transcriptionPage.approvePatientDetails();\n_pages.transcriptionPage.clickBackButton();\n_pages.transcriptionPage.verifyApprovedDetails(name);",
+              "err": {
+                "message": "TypeError: Cannot read properties of undefined (reading 'text')",
+                "estack": "TypeError: Cannot read properties of undefined (reading 'text')\n    at transcriptionPage.verifyDetailsFromPending (https://dev.docquitycare.com/__cypress/tests?p=cypress/e2e/p0/ph.cy.js:36031:74)\n    at async Context.eval (https://dev.docquitycare.com/__cypress/tests?p=cypress/e2e/p0/ph.cy.js:35450:18)",
+                "diff": null
+              },
+              "uuid": "1460b70b-590a-4372-8736-996d7241015b",
+              "parentUUID": "5127b3de-ab84-4d4b-ac2c-89e949c7c359",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "1460b70b-590a-4372-8736-996d7241015b"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 6835,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        },
+        {
+          "uuid": "f4e3e0c9-e252-44a8-a47e-6830f2547b82",
           "title": "Philippine p0 flow",
           "fullFile": "",
           "file": "",
@@ -74,32 +117,32 @@
           "afterHooks": [],
           "tests": [
             {
-              "title": "P0 flow",
-              "fullTitle": "Philippine p0 flow P0 flow",
+              "title": "Chatbot ->  Approver ( accept ) -> Supervisor  ( reject)",
+              "fullTitle": "Philippine p0 flow Chatbot ->  Approver ( accept ) -> Supervisor  ( reject)",
               "timedOut": null,
-              "duration": 35,
+              "duration": 209,
               "state": "passed",
               "speed": "fast",
               "pass": true,
               "fail": false,
               "pending": false,
               "context": null,
-              "code": "phChatbotTest.registerNewPatientOnPH();",
+              "code": "phChatbotTest.registerNewPatientOnPH();\napproverTest.ApproverTest();",
               "err": {},
-              "uuid": "036a6c7f-c8e5-460a-8637-2911b4e1e8a2",
-              "parentUUID": "329aca54-af47-437e-9bd0-a83f0f8662dc",
+              "uuid": "93c605af-4420-471c-b470-be5286a1267e",
+              "parentUUID": "f4e3e0c9-e252-44a8-a47e-6830f2547b82",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "036a6c7f-c8e5-460a-8637-2911b4e1e8a2"
+            "93c605af-4420-471c-b470-be5286a1267e"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 35,
+          "duration": 209,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

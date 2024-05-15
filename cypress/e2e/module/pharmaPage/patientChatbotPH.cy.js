@@ -15,7 +15,8 @@ before(() => {
   );
 });
 
-  const registerNewPatientOnPH = () => {
+const registerNewPatientOnPH = () => {
+
     it("Verify user is able to register as a new patient", () => {
       const { firstName, lastName, email } = generateRandomData();
       cy.visit(Cypress.env("pharmaPageUrlPH"));
@@ -39,8 +40,8 @@ before(() => {
       pharmaPage.clickOnDobText();
       pharmaPage.selectGender(data.gender);
       pharmaPage.clickOnSaveAndProccedBtn();
-      cy.pause();
-      pharmaPage.clickOnSubmitApplication();
+      // cy.pause();
+      // pharmaPage.clickOnSubmitApplication();
       cy.wait("@patchPatientProfile").then((interception) => {
         const requestPayload = interception.request.body;
         cy.writeFile("cypress/fixtures/pharmaPage/userDataForPH.json", requestPayload);
