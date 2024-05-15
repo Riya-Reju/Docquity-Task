@@ -1,6 +1,6 @@
 const pgp = require('pg-promise');
-const mysql = require('mysql');
-const { CypressMysql } = require('cypress-mysql');
+// const mysql = require('mysql');
+// const { CypressMysql } = require('cypress-mysql');
 
 const dbConfig = {
   dbHost: 'psql.dev.docquity.com',
@@ -23,5 +23,5 @@ const mysqlConfig = {
 }
 const connectionString = `postgres://${dbConfig.dbLogin}:${dbConfig.dbPassword}@${dbConfig.dbHost}:${dbConfig.dbPort}/${dbConfig.dbName}`;
 const db = pgp()(connectionString);
-const mysqlConnection = mysql.createConnection(mysqlConfig)
+// const mysqlConnection = mysql.createConnection(mysqlConfig)
 module.exports = { db };

@@ -3,6 +3,19 @@ import {
   transcriptionPage as tsP,
 } from "../../../pages/pages";
 
+let data;
+  before(() => {
+    cy.fixture("login").then((countries) => {
+      data = countries.countries;
+    });
+    cy.visit(Cypress.env("docquityCareUrl"));
+    lgP.clickCountryDropdown();
+    lgP.typeEmailId(Cypress.env("approverEmailId"));
+    lgP.typePassword(Cypress.env("approverPassword"));
+    lgP.clickLoginButton();
+    cy.url().should("include", "/approval/pending");
+  });
+
 const ApproverTest = () => {
   it("Approver Accept ", async function () {
     tsP.slectPharma();
@@ -17,18 +30,6 @@ const ApproverTest = () => {
   });
 };
 describe("Approver DocquityCare", () => {
-  let data;
-  before(() => {
-    cy.fixture("login").then((countries) => {
-      data = countries.countries;
-    });
-    cy.visit(Cypress.env("docquityCareUrl"));
-    lgP.clickCountryDropdown();
-    lgP.typeEmailId(Cypress.env("approverEmailId"));
-    lgP.typePassword(Cypress.env("approverPassword"));
-    lgP.clickLoginButton();
-    cy.url().should("include", "/approval/pending");
-  });
   ApproverTest();
 });
 
