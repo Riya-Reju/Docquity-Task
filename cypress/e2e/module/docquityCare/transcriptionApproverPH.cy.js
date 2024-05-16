@@ -5,6 +5,17 @@ import {
 
 let data;
 
+const rejectTestPH = () => {
+  it("Approver Reject ", function () {
+    tsP.slectPharma()
+    // const name = await tsP.verifyDetailsFromPending()
+    tsP.clickPendingVeiwDetail()
+    tsP.approverRejectPatientDetails()
+    tsP.clickBackButton()
+    tsP.verifyRejectedDetails(data.firstName + " " + data.lastName)
+  })
+}
+
 const approverTestPH = () => {
   it("Approver Accpect ", () => {
     cy.log(data.firstName);
@@ -14,13 +25,29 @@ const approverTestPH = () => {
     tsP.addDrug();
     tsP.addDoctorMrn();
     tsP.verifyPrescriptionDate();
+    cy.wait(1000).then(() => {
+      cy.url().then(url => {
+        const patientPrescriptionId = url.split('program/')[1];
+        const jsonData = { "id": patientPrescriptionId };
+        cy.writeFile("cypress/fixtures/pharmaPage/priscriptionPH.json", jsonData);
+      });
+    });
     tsP.approvePatientDetails();
     tsP.clickBackButton();
-    // tsP.verifyApprovedDetailsApprover(name)
+    tsP.verifyApprovedDetailsApprover(data.firstName + " " + data.lastName)
   });
 };
 
-describe("Approver DocquityCare", () => {
+// it("Approver On-Hold ", async function () {
+//     tsP.slectPharma()
+//     const name = await tsP.verifyDetailsFromPending()
+//     tsP.clickPendingVeiwDetail()
+//     tsP.onHoldThePatient()
+//     tsP.clickBackButton()
+//     tsP.verifyOnHoldDetails(name)
+//     })
+
+describe("Approver DocquityCare", (val) => {
   before(() => {
     cy.fixture("./pharmaPage/userDataForPH").then((chatbotData) => {
       data = chatbotData
@@ -32,28 +59,18 @@ describe("Approver DocquityCare", () => {
     lgP.clickLoginButton();
     cy.url().should("include", "/approval/pending");
   });
-
-  approverTestPH();
+  if (val === "Reject") {
+    rejectTestPH()
+  } else {
+    approverTestPH();
+  }
 });
 
 module.exports = {
   approverTestPH: approverTestPH,
+  rejectTestPH: rejectTestPH
 };
 
-// it("Approver Reject ", async function () {
-//     tsP.slectPharma()
-//     const name = await tsP.verifyDetailsFromPending()
-//     tsP.clickPendingVeiwDetail()
-//     tsP.approverRejectPatientDetails()
-//     tsP.clickBackButton()
-//     tsP.verifyRejectedDetails(name)
-//     })
 
-// it("Approver On-Hold ", async function () {
-//     tsP.slectPharma()
-//     const name = await tsP.verifyDetailsFromPending()
-//     tsP.clickPendingVeiwDetail()
-//     tsP.onHoldThePatient()
-//     tsP.clickBackButton()
-//     tsP.verifyOnHoldDetails(name)
-//     })
+
+

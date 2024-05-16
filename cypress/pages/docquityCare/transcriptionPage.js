@@ -4,7 +4,7 @@ class transcriptionPage {
         slectPharma: () => cy.get('[ng-reflect-label="iNOVA"] > .p-dropdown-item'),
         scrollBody: () => cy.get('.p-datatable-scrollable-body'),
 
-        pendingViewDetailButton: () => cy.get(':nth-child(6) > :nth-child(7) > .ng-star-inserted > .btn').contains('View Detail'),
+        pendingViewDetailButton: () => cy.get(':nth-child(1) > :nth-child(7) > .ng-star-inserted > .btn').contains('View Detail'),
         statusInPendingTable: () => cy.get('.p-datatable-tbody > :nth-child(1) > :nth-child(6)'),
         nameInPendingTable: () => cy.get('.p-datatable-tbody > :nth-child(1) > :nth-child(3) > span'),
 
@@ -23,7 +23,7 @@ class transcriptionPage {
         rejectReasonTextArea: () => cy.get('.pl-4 > .pr-4'),
         rejectReasonSubmitButton: () => cy.get('.d-flex > .btn-success').contains('Submit'),
         verifiedName: () => cy.get('.p-datatable-tbody > :nth-child(1) > :nth-child(3) > span'),
-        nameFromDetailPage: () => cy.get(':nth-child(7) > :nth-child(1) > .d-flex > .patientIdCard__detail > :nth-child(1) > :nth-child(1) > :nth-child(2) > .fnt-size16px'),
+        nameFromDetailPage: () => cy.get(':nth-child(1) > :nth-child(2) > .fnt-size16px'),
         nameFromDetailPageSupervisorTH: () => cy.get(':nth-child(1) > :nth-child(2) > .fnt-size16px'),
         onHoldButton: () => cy.get('.btn-outline-secondary').contains('On-Hold'),
         onHoldReason: () => cy.get('.reasonOthertextarea '),
@@ -51,7 +51,23 @@ class transcriptionPage {
     slectPharma() {
         this.elements.pharmaDropdown().click().wait(1000)
         this.elements.slectPharma().click().wait(1000)
-        // this.elements.verifiedTab().click().wait(1000)
+        
+    }
+
+    selectVerifiedTab(countryCode, patientName, prescriptionId ){
+        this.elements.verifiedTab().click().wait(1000)
+        cy.visit(Cypress.env("supervisorPrescriptionUrl")+prescriptionId).wait(1000)
+        this.elements.viewDetailsVerifiedTable().click().wait(4000)
+        if(countryCode === 'TH'){
+            this.elements.nameFromDetailPageSupervisorTH().invoke('val').then((text) => {
+                expect(text.trim().toLowerCase()).to.equal(patientName)
+            });
+           
+       }else{
+        this.elements.nameFromDetailPage().invoke('val').then((text) => {
+            expect(text.trim().toLowerCase()).to.equal(patientName)
+        });
+       }
     }
 
     async verifyDetailsFromFilled(countryCode) {

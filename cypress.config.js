@@ -37,6 +37,7 @@ module.exports = defineConfig({
     storeOperatorPasswordPH: "Docquitycare",
     storeOperatorEmailIdTH: "riya_store@yopmail.com",
     storeOperatorPasswordTH: "Docquitycare",
+    supervisorPrescriptionUrl: "https://dev.docquitycare.com/supervisor/program/",
   },
   e2e: {
     setupNodeEvents(on, config) {
