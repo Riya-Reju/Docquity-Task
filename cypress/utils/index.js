@@ -6,6 +6,12 @@ const generateRandomNumber = (number) => {
   return Math.floor(100000 + Math.random() * number);
 };
 
+const generatePhoneNumber = (digits) => {
+  const min = Math.pow(10, digits - 1);
+  const max = Math.pow(10, digits) - 1;
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 const generateRandomString = () => {
   const alphabet = 'abcdefghijklmnopqrstuvwxyz';
   const length = 10; // You can adjust the length as needed
@@ -36,4 +42,4 @@ const generateRandomData = () => {
   return { firstName, lastName, email };
 };
 
-export { generateRandomNumber, dataBaseQueryForThiland, generateRandomData, generateRandomString };
+export { generateRandomNumber, dataBaseQueryForThiland, generateRandomData, generateRandomString, generatePhoneNumber };

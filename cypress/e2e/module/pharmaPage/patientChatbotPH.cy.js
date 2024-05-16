@@ -2,18 +2,6 @@ import { generateRandomData, generateRandomNumber } from "../../../utils";
 import { pharmaPage } from "../../../pages/pages";
 
 let data;
-before(() => {
-
-  //Load fixture files
-  cy.fixture("./pharmaPage/chatbotDataForPH").then((chatbotdata) => {
-    data = chatbotdata;
-  });
-
-  // Intercept the PATCH API call
-  cy.intercept("PATCH", "/api/v1/consent/patient/*/profile").as(
-    "patchPatientProfile"
-  );
-});
 
 const registerNewPatientOnPH = () => {
 
@@ -49,6 +37,18 @@ const registerNewPatientOnPH = () => {
     });
   };
   describe("Patient chatbot for philippine", () => {
+    before(() => {
+
+      //Load fixture files
+      cy.fixture("./pharmaPage/chatbotDataForPH").then((chatbotdata) => {
+        data = chatbotdata;
+      });
+    
+      // Intercept the PATCH API call
+      cy.intercept("PATCH", "/api/v1/consent/patient/*/profile").as(
+        "patchPatientProfile"
+      );
+    });
   registerNewPatientOnPH();
 });
 

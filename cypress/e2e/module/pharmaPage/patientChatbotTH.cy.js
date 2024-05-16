@@ -1,16 +1,9 @@
 import { pharmaPage } from "../../../pages/pages";
 import { generateRandomData, generateRandomNumber} from "../../../utils";
 
-describe("Patient chatbot for thailand", () => {
-  let data;
-  before(() => {
-    //Load fixture files
-    cy.fixture("./pharmaPage/chatbotDataForTH").then((chatbotdata) => {
-      data = chatbotdata;
-    });
-    // Intercept the PATCH API call
-    cy.intercept("PATCH", "/api/v1/consent/patient/*/profile").as("patchPatientProfile");
-  });
+let data;
+
+const registerNewPatientOnTH = ()=>{
 
   it("Verify user is able to register as a new patient", () => {
     const { firstName, lastName, email } = generateRandomData();
@@ -62,4 +55,20 @@ describe("Patient chatbot for thailand", () => {
       cy.writeFile("cypress/fixtures/pharmaPage/userDataForTH.json", requestPayload);
     });
   });
+};
+
+describe("Patient chatbot for thailand", () => {
+  before(() => {
+
+    cy.fixture("./pharmaPage/chatbotDataForTH").then((chatbotdata) => {
+      data = chatbotdata;
+    });
+
+    cy.intercept("PATCH", "/api/v1/consent/patient/*/profile").as("patchPatientProfile");
+  });
+  registerNewPatientOnTH();
 });
+
+module.exports = {
+  registerNewPatientOnTH: registerNewPatientOnTH
+}

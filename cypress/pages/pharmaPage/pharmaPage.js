@@ -177,7 +177,7 @@ class pharmaPage {
     cy.dynamicDropDown(this.element.programOrDrugNameDropdown, programNameOrDrugName);
   }
   selectHopeKaninoMan(programNameOrDrugName){
-    cy.dynamicDropDown(this.element.programOrDrugNameDropdown, programNameOrDrugName);
+    cy.dynamicDropDown1(this.element.programOrDrugNameDropdown, programNameOrDrugName);
   }
   clickOnOrderDetailText(){
     this.element.orderDetailText().click();
