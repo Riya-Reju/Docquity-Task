@@ -1,3 +1,5 @@
+
+import { generateRandomData, generateRandomNumber } from "../../utils/index";
 class pharmaPage {
   element = {
     docquityLogo: () => cy.get('img[src="assets/images/docquity-only.svg"]'),
@@ -206,6 +208,38 @@ class pharmaPage {
   }
   typeDiscount(discount){
     this.element.discountField().fill(discount);
+  }
+
+  phChatbotFill(data){
+    cy.log("data", data)
+    const { firstName, lastName, email } = generateRandomData();
+    cy.visit(Cypress.env("pharmaPageUrlPH"));
+    cy.wait(2000);
+    this.clickOnChatbot();
+    this.clickOnRegisterProgramBtn();
+    this.enterMobileNumber(generateRandomNumber(9000000000));
+    this.enterEmailId(email);
+    this.clickOnLetsGetStartedBtn();
+    this.typeProgramNameOrDrugName(data.programNameOrDrugName);
+    this.selectHopeKaninoMan(data.programNameOrDrugName);
+    this.clickOnSubmitAndProceedBtn();
+    this.clickOnAcceptAndProceedBtn();
+    this.uploadPrescriptionPaper(data.prescriptionImage);
+    this.typePapPrescribingDoctorName(data.papPrescribingDoctorName);
+    this.typeStartDateOfAdminstration(data.startDateOfAdminstration);
+    this.clickOnSaveAndProccedBtn();
+    this.typeFirstName(firstName);
+    this.typelastName(lastName);
+    this.typeDob(data.dob);    
+    this.clickOnDobText();
+    this.selectGender(data.gender);
+    this.clickOnSaveAndProccedBtn();
+    // cy.pause();
+    // pharmaPage.clickOnSubmitApplication();
+    cy.wait("@patchPatientProfile").then((interception) => {
+      const requestPayload = interception.request.body;
+      cy.writeFile("cypress/fixtures/pharmaPage/userDataForPH.json", requestPayload);
+    })
   }
 }
 module.exports = new pharmaPage();

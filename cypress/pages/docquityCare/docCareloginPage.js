@@ -33,6 +33,15 @@ class docCareloginPage{
     clickLogoutButton(){
         this.elements.logoutButton().click()
     }
+
+    loginPH(){
+        cy.visit(Cypress.env("docquityCareUrl"));
+        this.clickCountryDropdown();
+        this.typeEmailId(Cypress.env("approverEmailId"));
+        this.typePassword(Cypress.env("approverPassword"));
+        this.clickLoginButton();
+        cy.url().should("include", "/approval/pending");
+    }
 }
 
 module.exports = new docCareloginPage();

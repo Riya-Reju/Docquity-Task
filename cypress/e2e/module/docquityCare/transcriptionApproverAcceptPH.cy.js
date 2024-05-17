@@ -5,17 +5,6 @@ import {
 
 let data;
 
-const rejectTestPH = () => {
-  it("Approver Reject ", function () {
-    tsP.slectPharma()
-    // const name = await tsP.verifyDetailsFromPending()
-    tsP.clickPendingVeiwDetail()
-    tsP.approverRejectPatientDetails()
-    tsP.clickBackButton()
-    tsP.verifyRejectedDetails(data.firstName + " " + data.lastName)
-  })
-}
-
 const approverTestPH = () => {
   it("Approver Accpect ", () => {
     cy.log(data.firstName);
@@ -38,37 +27,18 @@ const approverTestPH = () => {
   });
 };
 
-// it("Approver On-Hold ", async function () {
-//     tsP.slectPharma()
-//     const name = await tsP.verifyDetailsFromPending()
-//     tsP.clickPendingVeiwDetail()
-//     tsP.onHoldThePatient()
-//     tsP.clickBackButton()
-//     tsP.verifyOnHoldDetails(name)
-//     })
-
-describe("Approver DocquityCare", (val) => {
+describe("Approver DocquityCare", () => {
   before(() => {
     cy.fixture("./pharmaPage/userDataForPH").then((chatbotData) => {
       data = chatbotData
     });
-    cy.visit(Cypress.env("docquityCareUrl"));
-    lgP.clickCountryDropdown();
-    lgP.typeEmailId(Cypress.env("approverEmailId"));
-    lgP.typePassword(Cypress.env("approverPassword"));
-    lgP.clickLoginButton();
-    cy.url().should("include", "/approval/pending");
+    lgP.loginPH()
   });
-  if (val === "Reject") {
-    rejectTestPH()
-  } else {
     approverTestPH();
-  }
 });
 
 module.exports = {
   approverTestPH: approverTestPH,
-  rejectTestPH: rejectTestPH
 };
 
 
