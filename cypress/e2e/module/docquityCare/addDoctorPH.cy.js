@@ -1,28 +1,27 @@
-import {docCareloginPage as lgP, addDoctorPage as adP,  transcriptionPage as tsP} from  "../../../pages/pages";
+import { docCareloginPage as lgP, addDoctorPage as adP, transcriptionPage as tsP } from "../../../pages/pages";
 
-describe("DocquityCare Login", () => {
-    let data;
-    before(() => {
-    cy.fixture("login").then((countries) => {
-      data = countries.countries;
-    });
-    cy.visit(Cypress.env("docquityCareUrl"))
-    lgP.clickCountryDropdown()
-    lgP.typeEmailId(Cypress.env("thailandApproverEmailId"))
-    lgP.typePassword(Cypress.env("thailandApproverPassword"))
-    lgP.clickLoginButton()
-    cy.url().should('include', '/approval/pending')
-    
-  });
+before(() => {
+  cy.visit(Cypress.env("docquityCareUrl"))
+  lgP.clickCountryDropdown()
+  lgP.typeEmailId(Cypress.env("thailandApproverEmailId"))
+  lgP.typePassword(Cypress.env("thailandApproverPassword"))
+  lgP.clickLoginButton()
+  cy.url().should('include', '/approval/pending')
+});
 
-      
-it("Add Doctor ", async function () {
+const addDoctorPH = () => {
+  it("Add Doctor ", function () {
     tsP.slectPharma()
     adP.clickAddDcotorFromSidebar()
     adP.fillDetails()
-    })
+  })
+}
 
 
+describe("Add Doctor PH", () => {
+  addDoctorPH()
 })
 
-
+module.exports = {
+  addDoctorPH: addDoctorPH
+};
