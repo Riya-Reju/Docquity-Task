@@ -38,7 +38,7 @@ const dataBaseQueryForThiland = (query, index, fieldName) => {
 const generateRandomData = () => {
   const firstName = faker.name.firstName();
   const lastName = faker.name.lastName();
-  const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}@${faker.internet.domainName()}`;
+  const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}@yopmail.com`;
   return { firstName, lastName, email };
 };
 
