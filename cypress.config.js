@@ -26,17 +26,16 @@ module.exports = defineConfig({
     approverPassword: "Docquitycare",
     supervisorEmailId: "hirak_supervisor@yopmail.com",
     supervisorPassword: "Docquitycare",
-    pharmaPageUrlTH: "https://dev.docquitycare.com/pharma/Nova/TH?code=PHM408",
-    pharmaPageUrlPH: "https://dev.docquitycare.com/pharma/iNOV?code=PHM11",
     thailandApproverEmailId: "riya_approver@yopmail.com",
     thailandApproverPassword: "Docquity@care",
     thailandSupervisorEmailId: "devth_super@yopmail.com",
     thailandSupervisorPassword: "Docquitycare",
-    pharmaPageUrl: "https://dev.docquitycare.com/pharma/Nova/TH?code=PHM408",
     storeOperatorEmailIdPH: "hirak_store@yopmail.com",
     storeOperatorPasswordPH: "Docquitycare",
     storeOperatorEmailIdTH: "riya_store@yopmail.com",
     storeOperatorPasswordTH: "Docquitycare",
+    pharmaPageUrlTH: "https://dev.docquitycare.com/pharma/Nova/TH?code=PHM408",
+    pharmaPageUrlPH: "https://dev.docquitycare.com/pharma/iNOV?code=PHM11",
     supervisorPrescriptionUrl: "https://dev.docquitycare.com/supervisor/program/",
   },
   e2e: {
@@ -55,6 +54,5 @@ module.exports = defineConfig({
     defaultCommandTimeout: 8000,
     viewportHeight: 1080,
     viewportWidth: 1360,
-    // testIsolation: false
   },
 });

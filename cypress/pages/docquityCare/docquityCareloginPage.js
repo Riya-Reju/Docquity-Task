@@ -1,4 +1,4 @@
-class docCareloginPage{
+class docquityCareloginPage{
     elements={
         countryDropdown: () => cy.get('.p-dropdown-label'),
         slectCountry: () => cy.get('.ng-star-inserted').contains('philippines'),
@@ -44,4 +44,4 @@ class docCareloginPage{
     }
 }
 
-module.exports = new docCareloginPage();
+module.exports = new docquityCareloginPage();

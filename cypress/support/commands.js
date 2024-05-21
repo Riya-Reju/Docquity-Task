@@ -1,7 +1,6 @@
 import 'cypress-fill-command'
 import 'cypress-file-upload';
 
-
 Cypress.Commands.add('singleFileUpload', (element) => {
     cy.get(element).selectFile("cypress/fixtures/image.png", {
         force: true,
@@ -37,10 +36,6 @@ Cypress.Commands.add('dynamicDropDown', (element, searchText) => {
   });
 });
 
-
-
-
-
 // Login by pass for the testing
 
 Cypress.on('uncaught:exception', (err, runnable) => {
@@ -52,16 +47,3 @@ Cypress.on('uncaught:exception', (err, runnable) => {
 Cypress.Commands.add("staticDropdown", (element, text)=>{
   return cy.get(element).select(text);
 })
-
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })

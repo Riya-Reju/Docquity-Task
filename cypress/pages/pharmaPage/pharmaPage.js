@@ -210,7 +210,7 @@ class pharmaPage {
     this.element.discountField().fill(discount);
   }
 
-  phChatbotFill(data){
+  registerNewPatientForPH(data){
     cy.log("data", data)
     const { firstName, lastName, email } = generateRandomData();
     cy.visit(Cypress.env("pharmaPageUrlPH"));

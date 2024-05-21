@@ -8,5 +8,6 @@
     "patientAddress": "Test address",
     "gender": "Male",
     "startDateOfAdminstration": "13 May 2024",
-    "prescriptionImage": "image.png"
+    "prescriptionImage": "image.png",
+    "country": "PH"
 }

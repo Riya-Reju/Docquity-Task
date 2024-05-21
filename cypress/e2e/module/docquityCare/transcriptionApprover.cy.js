@@ -29,28 +29,37 @@ const ApproverTest = () => {
     tsP.verifyApprovedDetails(name);
   });
 };
+
+const ApproverRejectTest = () => {
+it("Approver Reject ", async function () {
+    tsP.slectPharma()
+    const name = await tsP.verifyDetailsFromPending()
+    tsP.clickPendingVeiwDetail()
+    tsP.approverRejectPatientDetails()
+    tsP.clickBackButton()
+    tsP.verifyRejectedDetails(name)
+    })
+}
+const ApproverOnHoldTest = () => {
+it("Approver On-Hold ", async function () {
+    tsP.slectPharma()
+    const name = await tsP.verifyDetailsFromPending()
+    tsP.clickPendingVeiwDetail()
+    tsP.onHoldThePatient()
+    tsP.clickBackButton()
+    tsP.verifyOnHoldDetails(name)
+    })
+}
 describe("Approver DocquityCare", () => {
-  ApproverTest();
+  ApproverAcceptTest();
+  ApproverRejectTest()
+  ApproverOnHoldTest()
 });
 
 module.exports = {
-  ApproverTest: ApproverTest,
+  ApproverAcceptTest: ApproverAcceptTest,
+  ApproverRejectTest: ApproverRejectTest,
+  ApproverOnHoldTest:ApproverOnHoldTest
 };
 
-// it("Approver Reject ", async function () {
-//     tsP.slectPharma()
-//     const name = await tsP.verifyDetailsFromPending()
-//     tsP.clickPendingVeiwDetail()
-//     tsP.approverRejectPatientDetails()
-//     tsP.clickBackButton()
-//     tsP.verifyRejectedDetails(name)
-//     })
 
-// it("Approver On-Hold ", async function () {
-//     tsP.slectPharma()
-//     const name = await tsP.verifyDetailsFromPending()
-//     tsP.clickPendingVeiwDetail()
-//     tsP.onHoldThePatient()
-//     tsP.clickBackButton()
-//     tsP.verifyOnHoldDetails(name)
-//     })

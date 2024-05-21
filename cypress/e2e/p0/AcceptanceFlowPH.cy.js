@@ -1,79 +1,73 @@
-import { before } from "mocha";
-import {docCareloginPage as doqCareLoginPage, transcriptionPage as tsP, pharmaPage as pCB,} from "../../pages/pages";
+import {
+  docquityCareloginPage as doqCareLoginPage,
+  transcriptionPage as transcriptPage,
+  pharmaPage,
+} from "../../pages/pages";
 
-let data, chatbotData, userData;
-
-before(() => {
-  cy.fixture("./pharmaPage/userDataForPH").then((chatbotData) => {
-    userData = chatbotData;
-  });
-});
-
-beforeEach(() => {
-  cy.fixture("./pharmaPage/priscriptionPH").then((prescriptionId) => {
-    data.prescriptionId = prescriptionId.id;
-  });
-  cy.intercept("PATCH", "/api/v1/consent/patient/*/profile").as(
-    "patchPatientProfile"
-  );
-  cy.fixture("./pharmaPage/chatbotDataForPH").then((chatbotdata) => {
-    chatbotData = chatbotdata;
-  });
-});
+let chatbotData, userData, prescriptionId;
 
 describe("Approver DocquityCare", () => {
+  beforeEach(() => {
+    cy.fixture("./pharmaPage/userDataForPH", { cache: false }).then(
+      (userDataFixture) => {
+        userData = userDataFixture;
+      }
+    );
+
+    cy.fixture("./pharmaPage/priscriptionPH").then((prescriptionIdFixture) => {
+      prescriptionId = prescriptionIdFixture.id;
+    });
+
+    cy.intercept("PATCH", "/api/v1/consent/patient/*/profile").as(
+      "patchPatientProfile"
+    );
+
+    cy.fixture("./pharmaPage/chatbotDataForPH").then((chatbotDataFixture) => {
+      chatbotData = chatbotDataFixture;
+    });
+  });
+
   it("Patientchatbot", () => {
-    pCB.phChatbotFill(chatbotData);
+    pharmaPage.registerNewPatientForPH(chatbotData);
   });
 
   it("Approver Accpect ", () => {
-    // cy.fixture("./pharmaPage/userDataForPH").then((userData) => {
-    //   userData = userData;
-    // });
     doqCareLoginPage.loginPH();
-    cy.log(userData.firstName);
-    cy.pause();
-    tsP.slectPharma();
-    // const name = await tsP.verifyDetailsFromPending()
-    tsP.clickPendingVeiwDetail();
-    tsP.addDrug();
-    tsP.addDoctorMrn();
-    tsP.verifyPrescriptionDate();
-    cy.wait(1000).then(() => {
-      cy.url().then((url) => {
-        const patientPrescriptionId = url.split("program/")[1];
-        const jsonData = { id: patientPrescriptionId };
-        cy.writeFile(
-          "cypress/fixtures/pharmaPage/priscriptionPH.json",
-          jsonData
-        );
-      });
-    });
-    tsP.approvePatientDetails();
-    tsP.clickBackButton();
-    tsP.verifyApprovedDetailsApprover(
-      userData.firstName + " " + userData.lastName
+    cy.readFile("cypress/fixtures/pharmaPage/userDataForPH.json").then(
+      (patientData) => {
+        cy.log(patientData.firstName);
+        transcriptPage.slectPharma();
+        transcriptPage.clickPendingVeiwDetail();
+        transcriptPage.addDrug();
+        transcriptPage.addDoctorMrn();
+        transcriptPage.verifyPrescriptionDate();
+        transcriptPage.getPatientPrescriptionId();
+        transcriptPage.approvePatientDetails();
+        transcriptPage.clickBackButton();
+        transcriptPage.verifyApprovedDetailsApprover(patientData.firstName + " " + patientData.lastName);
+      }
     );
   });
 
-  it("SUpervisor Acceptance", () => {
+  it("Supervisor Acceptance", () => {
     cy.visit(Cypress.env("docquityCareUrl"));
     doqCareLoginPage.clickCountryDropdown();
     doqCareLoginPage.typeEmailId(Cypress.env("supervisorEmailId"));
     doqCareLoginPage.typePassword(Cypress.env("supervisorPassword"));
     doqCareLoginPage.clickLoginButton();
-    cy.url().should("include", "/supervisor/pending");
-
-    tsP.slectPharma();
-    // const name = await tsP.verifyDetailsFromFilled()
-    tsP.selectVerifiedTab(
-      "PH",
-      data.firstName + " " + data.lastName,
-      data.prescriptionId
+    transcriptPage.verifySupervisourUrl();
+    transcriptPage.slectPharma();
+    cy.log(prescriptionId);
+    cy.readFile("cypress/fixtures/pharmaPage/userDataForPH.json").then(
+      (patientData) => {
+        cy.log(prescriptionId);
+        transcriptPage.selectVerifiedTab(chatbotData.country, patientData.firstName + " " + patientData.lastName, prescriptionId);
+        transcriptPage.addRemark();
+        transcriptPage.approvePatientDetails();
+        transcriptPage.clickBackButton();
+        transcriptPage.verifyApprovedDetails(patientData.firstName + " " + patientData.lastName
+        );
+      }
     );
-    tsP.addRemark();
-    tsP.approvePatientDetails();
-    tsP.clickBackButton();
-    tsP.verifyApprovedDetails(data.firstName + " " + data.lastName);
   });
 });
